@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>악동기사단 – 전기기사 교재·강의</title>
 <style>
-:root{--bg:#f5f6f8;--surface:#fff;--ink:#12263a;--mute:#5c6b7a;--line:#d9dee4;--volt:#f2c200;--volt-ink:#241c00;--accent:#1456a0;--navy:#0e2236;--navy-ink:#eef3f8;
+:root{--bg:#f5f6f8;--surface:#fff;--ink:#12263a;--mute:#5c6b7a;--line:#d9dee4;--volt:#3dd17c;--volt-ink:#04230f;--accent:#1456a0;--navy:#13231b;--navy-ink:#eef3f8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1520;--surface:#132232;--ink:#e8eef4;--mute:#9fb0c0;--line:#25384b;--accent:#6eb0f5;--navy:#07101a}}
 :root[data-theme="dark"]{--bg:#0b1520;--surface:#132232;--ink:#e8eef4;--mute:#9fb0c0;--line:#25384b;--accent:#6eb0f5;--navy:#07101a}
@@ -21,7 +21,7 @@ header{background:var(--navy);color:var(--navy-ink)}
 .cartbtn{background:transparent;border:1px solid #ffffff44;color:inherit;border-radius:999px;padding:6px 16px}
 .cartbtn span{background:var(--volt);color:var(--volt-ink);border-radius:999px;padding:0 8px;margin-left:6px;font-weight:700}
 .hero{max-width:1080px;margin:0 auto;padding:40px 20px 48px}
-.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.2;letter-spacing:-.03em;margin:0 0 10px;max-width:16em}
+.hero h1{font-size:clamp(15px,4.6vw,44px);line-height:1.35;letter-spacing:-.03em;margin:0 0 14px}
 .hero p{margin:0 0 28px;color:#b9c8d6;max-width:34em}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #ffffff33;border-radius:12px;overflow:hidden}
 .cell{background:transparent;border:0;border-right:1px solid #ffffff33;border-bottom:1px solid #ffffff33;padding:16px 14px;text-align:left;color:var(--navy-ink)}
@@ -31,7 +31,7 @@ header{background:var(--navy);color:var(--navy-ink)}
 .cell strong{font-size:17px}
 .cell:hover{background:#ffffff14}
 .cell[aria-pressed="true"]{background:var(--volt);color:var(--volt-ink)}
-.cell[aria-pressed="true"] small{color:#4b3d00}
+.cell[aria-pressed="true"] small{color:#0d4a28}
 .gridlabel{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:6px;font-size:13px;color:#9fb3c6}
 .rowhead{grid-column:1/-1}
 main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
@@ -67,6 +67,7 @@ aside h2{margin:0;padding:16px 20px;font-size:18px;border-bottom:1px solid var(-
 .note{font-size:12px;color:var(--mute);margin-top:8px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 .toast.show{opacity:1}
+.cbt{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}.cbt[hidden]{display:none}.cbtbox{background:var(--surface);border-radius:12px;width:min(640px,100%);max-height:100%;overflow:auto}.cbthead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.cbthead button{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 12px}#cbtBody{padding:18px}.dots{display:flex;gap:6px;margin-bottom:10px}.dots i{flex:1;height:4px;background:var(--line);border-radius:2px}.dots i.on{background:var(--volt)}.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.opt[aria-pressed='true']{box-shadow:inset 0 0 0 2px var(--volt);border-color:transparent}.nav{display:flex;justify-content:space-between;margin-top:16px}.nav button{padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}.nav button:disabled{opacity:.4}.nav .primary{background:var(--volt);color:var(--volt-ink);border:0;font-weight:700}.ok{color:#1a9a55}.no{color:#e0443a}
 footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mute);font-size:13px}
 @media (max-width:560px){.cell{padding:12px 10px}.cell strong{font-size:15px}}
 @media (prefers-reduced-motion:reduce){aside{transition:none}}
@@ -74,10 +75,10 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
 </head>
 <body>
 <header>
-  <div class="bar"><div class="logo">악동<b>기사단</b></div><button class="cartbtn" id="openCart">장바구니<span id="n">0</span></button></div>
+  <div class="bar"><div class="logo">악동<b>기사단</b></div><span style="display:flex;gap:8px"><button class="cartbtn" id="myBtn">마이페이지<span id="mn">0</span></button><button class="cartbtn" id="openCart">장바구니<span id="n">0</span></button></span></div>
   <div class="hero">
-    <h1>전기 자격증, 교재와 강의로 한 번에 합격</h1>
-    <p>자격증과 시험 단계를 고르면 맞는 교재와 강의만 보여드려요.</p>
+    <h1>전기 자격증 = 악동 기사단<br>학습자별 맞춤 콘텐츠로 한 번에 합격!</h1>
+    <p>내가 준비하는 시험을 골라 주세요.</p>
     <div class="gridlabel"><span>전기기사</span><span>전기산업기사</span><span>전기기능사</span></div>
     <div class="grid" id="picker"></div>
   </div>
@@ -88,6 +89,7 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
       <button data-t="all" aria-pressed="true">전체</button>
       <button data-t="book" aria-pressed="false">교재</button>
       <button data-t="lecture" aria-pressed="false">강의</button>
+      <button data-t="extra" aria-pressed="false">부가학습서비스</button>
     </div>
     <div class="count" id="count"></div>
   </div>
@@ -100,6 +102,7 @@ footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;colo
   <div class="items" id="items"></div>
   <div class="sum"><div class="row"><span>합계</span><span id="total">0원</span></div><button class="pay" id="pay">주문하기</button><div class="note">결제 기능은 아직 연결되지 않았어요.</div></div>
 </aside>
+<div class="cbt" id="cbt" hidden><div class="cbtbox"><div class="cbthead"><strong id="cbtTitle"></strong><button id="cbtClose">닫기</button></div><div id="cbtBody"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -133,9 +136,10 @@ const won=n=>n.toLocaleString("ko-KR")+"원";
 const $=id=>document.getElementById(id);
 function renderPicker(){
   const keys=[];Object.keys(STAGES).forEach(s=>Object.keys(CERTS).forEach(c=>keys.push([c,s])));
-  $("picker").innerHTML=keys.map(([c,s])=>`<button class="cell" data-c="${c}" data-s="${s}" aria-pressed="${st.c==c&&st.s==s}"><small>${CERTS[c]}</small><strong>${STAGES[s]}</strong></button>`).join("");
+  $("picker").innerHTML=keys.map(([c,s])=>`<button class="cell" data-c="${c}" data-s="${s}" aria-pressed="${st.t!='extra'&&st.c==c&&st.s==s}"><small>${CERTS[c]}</small><strong>${STAGES[s]}</strong></button>`).join("");
 }
 function renderList(){
+  if(st.t=='extra'){renderExtra();return}
   const items=P.filter(p=>p.c==st.c&&p.s==st.s&&(st.t=="all"||p.type==st.t));
   $("count").textContent=`${CERTS[st.c]} ${STAGES[st.s]} · 상품 ${items.length}개`;
   $("list").innerHTML=items.length?items.map(p=>`<article class="card"><div class="cover" style="background:${COLORS[p.c]}"><span class="k">${p.type=="book"?"교재":"강의"}</span><span class="t">${p.title}</span></div><div class="body"><h3>${p.title}</h3><p>${p.desc}</p><div class="meta">${p.meta}</div><div class="foot"><div class="price"><b style="color:#e0443a;margin-right:6px">10%</b><s>${won(p.list)}</s>${won(p.price)}</div><button class="add" data-id="${p.id}">담기</button></div></div></article>`).join(""):`<div class="empty">조건에 맞는 상품이 아직 없어요.</div>`;
@@ -146,13 +150,156 @@ function renderCart(){
   $("total").textContent=won(cart.reduce((a,p)=>a+p.price,0));
 }
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1600)}
-$("picker").addEventListener("click",e=>{const b=e.target.closest(".cell");if(!b)return;st.c=b.dataset.c;st.s=b.dataset.s;renderPicker();renderList()});
-$("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.t=b.dataset.t;document.querySelectorAll("#typeSeg button").forEach(x=>x.setAttribute("aria-pressed",x==b));renderList()});
-$("list").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;const p=P.find(x=>x.id==b.dataset.id);if(cart.some(x=>x.id==p.id)){toast("이미 담긴 상품이에요");return}cart.push(p);renderCart();toast("장바구니에 담았어요")});
+$("picker").addEventListener("click",e=>{const b=e.target.closest(".cell");if(!b)return;st.c=b.dataset.c;st.s=b.dataset.s;if(st.t=='extra'){setT('all');return}renderPicker();renderList()});
+$("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setT(b.dataset.t)});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b||b.dataset.cbt!==undefined)return;const p=P.find(x=>x.id==b.dataset.id);if(cart.some(x=>x.id==p.id)){toast("이미 담긴 상품이에요");return}cart.push(p);renderCart();toast("장바구니에 담았어요")});
 $("items").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;cart.splice(+b.dataset.rm,1);renderCart()});
 $("openCart").onclick=()=>$("cart").classList.add("open");
 $("closeCart").onclick=()=>$("cart").classList.remove("open");
 $("pay").onclick=()=>toast(cart.length?"결제 연동 전이라 주문은 아직 불가능해요":"먼저 상품을 담아 주세요");
+const CBT=[
+{name:'전기기능사',color:'#8a4b12',q:[
+{q:'전압 100V, 저항 20Ω인 회로에 흐르는 전류는?',o:['2A','5A','10A','20A'],a:1,e:'I = V ÷ R = 100 ÷ 20 = 5A'},
+{q:'1kWh는 몇 J인가?',o:['3.6×10³ J','3.6×10⁶ J','1×10³ J','860 J'],a:1,e:'1kWh = 1,000W × 3,600초 = 3.6×10⁶ J'},
+{q:'전압계로 부하의 전압을 측정할 때 접속 방법은?',o:['부하와 직렬','부하와 병렬','전원과 직렬','접지에 연결'],a:1,e:'전압계는 측정 대상과 병렬로, 전류계는 직렬로 접속해요.'}]},
+{name:'전기산업기사',color:'#0f6b66',q:[
+{q:'저항 10Ω과 유도 리액턴스 10Ω이 직렬로 연결된 회로의 임피던스 크기는?',o:['10Ω','약 14.1Ω','20Ω','100Ω'],a:1,e:'Z = √(10² + 10²) = 10√2 ≈ 14.1Ω'},
+{q:'부하의 역률을 개선하기 위해 부하에 병렬로 설치하는 기기는?',o:['리액터','전력용 콘덴서','저항기','변류기'],a:1,e:'지상 무효전력을 콘덴서의 진상 전류로 상쇄해 역률을 높여요.'},
+{q:'권수비가 20인 이상적인 변압기의 1차 전압이 3,000V일 때 2차 전압은?',o:['60V','150V','600V','1,500V'],a:1,e:'V2 = V1 ÷ a = 3,000 ÷ 20 = 150V'}]},
+{name:'전기기사',color:'#14407a',q:[
+{q:'선간전압 220V, 선전류 10A, 역률 0.8인 3상 평형 부하의 유효전력은?',o:['1,760W','약 3,048W','3,810W','5,280W'],a:1,e:'P = √3 × 220 × 10 × 0.8 ≈ 3,048W'},
+{q:'극수 4, 주파수 60Hz인 동기발전기의 동기속도는?',o:['900rpm','1,200rpm','1,800rpm','3,600rpm'],a:2,e:'Ns = 120f ÷ P = 120 × 60 ÷ 4 = 1,800rpm'},
+{q:'동기속도 1,800rpm, 슬립 0.04인 3상 유도전동기의 회전속도는?',o:['1,656rpm','1,728rpm','1,800rpm','1,872rpm'],a:1,e:'N = Ns(1 − s) = 1,800 × 0.96 = 1,728rpm'}]},
+{name:'전기공사기사',color:'#6b3d78',q:[
+{q:'전선을 접속할 때 전선의 세기는 몇 % 이상 유지해야 하는가?',o:['60%','70%','80%','90%'],a:2,e:'접속 부분에서 전선의 세기를 20% 이상 감소시키지 않아야 하므로 80% 이상 유지해요.'},
+{q:'사용전압 220V 저압 회로(500V 이하)의 절연저항은 최소 얼마 이상이어야 하는가?',o:['0.1MΩ','0.5MΩ','1.0MΩ','2.0MΩ'],a:2,e:'KEC 기준으로 500V 이하 회로는 500V 절연저항계로 측정해 1.0MΩ 이상이어야 해요. SELV·PELV는 0.5MΩ이에요.'},
+{q:'전선 굵기를 선정할 때 고려하는 사항이 아닌 것은?',o:['허용전류','전압강하','기계적 강도','전선의 색상'],a:3,e:'굵기는 허용전류, 전압강하, 기계적 강도로 정해요. 색상은 상 구분용이에요.'}]}
+];
+const owned={},best={};let cur=null;
+const f=(n,d,u)=>(+n.toFixed(d)).toLocaleString('ko-KR')+u;
+const N=(q,ans,u,e,d,i)=>{const o=[ans*2,ans/2,ans*1.5].map(v=>f(v,d,u));const k=i%4;o.splice(k,0,f(ans,d,u));return{q,o,a:k,e}};
+const T=r=>r.map(([q,o,a,e])=>({q,o,a,e}));
+const M=r=>r.map(([q,a,u,e,d],i)=>N(q,a,u,e,d,i));
+CBT[0].q=[...M([
+['전압 90V, 저항 30Ω인 회로의 전류는?',3,'A','I = V ÷ R = 90 ÷ 30 = 3A',1],
+['전압 110V, 저항 22Ω인 회로의 전류는?',5,'A','I = 110 ÷ 22 = 5A',1],
+['전압 48V, 저항 8Ω인 회로의 전류는?',6,'A','I = 48 ÷ 8 = 6A',1],
+['전압 120V, 저항 40Ω인 회로의 전류는?',3,'A','I = 120 ÷ 40 = 3A',1],
+['전압 100V, 저항 20Ω인 회로의 전류는?',5,'A','I = 100 ÷ 20 = 5A',1],
+['전압 100V, 전류 5A인 부하의 전력은?',500,'W','P = VI = 100 × 5 = 500W',0],
+['전압 220V, 전류 10A인 부하의 전력은?',2200,'W','P = 220 × 10 = 2,200W',0],
+['전압 110V, 전류 3A인 부하의 전력은?',330,'W','P = 110 × 3 = 330W',0],
+['저항 10Ω, 20Ω, 30Ω을 직렬로 연결한 합성저항은?',60,'Ω','직렬은 합: 10 + 20 + 30 = 60Ω',0],
+['저항 15Ω, 25Ω을 직렬로 연결한 합성저항은?',40,'Ω','15 + 25 = 40Ω',0],
+['저항 20Ω 두 개를 병렬로 연결한 합성저항은?',10,'Ω','같은 저항의 병렬은 절반: 20 ÷ 2 = 10Ω',0],
+['저항 30Ω과 60Ω을 병렬로 연결한 합성저항은?',20,'Ω','(30 × 60) ÷ (30 + 60) = 20Ω',0],
+['저항 12Ω과 4Ω을 병렬로 연결한 합성저항은?',3,'Ω','(12 × 4) ÷ (12 + 4) = 3Ω',0],
+['2kW 전열기를 3시간 사용했을 때 전력량은?',6,'kWh','W = 2kW × 3h = 6kWh',0],
+['500W 전등을 4시간 사용했을 때 전력량은?',2,'kWh','0.5kW × 4h = 2kWh',0]]),...T([
+['도체의 저항은 단면적과 어떤 관계인가?',['비례','반비례','제곱에 비례','관계없다'],1,'R = ρℓ/A 이므로 단면적에 반비례해요.'],
+['과전류가 흐를 때 회로를 끊어 주는 부품은?',['저항기','퓨즈','콘덴서','변압기'],1,'퓨즈는 과전류로 녹아 회로를 차단해요.'],
+['감전 사고를 막기 위해 기기의 금속제 외함에 하는 공사는?',['방수','도금','접지','절연'],2,'외함을 접지하면 누전 시 전류가 땅으로 흘러 감전 위험이 줄어요.'],
+['전력의 단위는?',['kWh','Ω','W','F'],2,'전력의 단위는 W(와트), 전력량의 단위는 kWh예요.'],
+['가정용 교류 220V는 어떤 값인가?',['순시값','최대값','평균값','실효값'],3,'교류 전압은 보통 실효값으로 표시해요.']])];
+CBT[1].q=[...M([
+['저항 5Ω과 유도 리액턴스 12Ω이 직렬로 연결된 회로의 임피던스는?',13,'Ω','Z = √(5² + 12²) = 13Ω',0],
+['저항 9Ω과 유도 리액턴스 12Ω이 직렬일 때 임피던스는?',15,'Ω','Z = √(9² + 12²) = 15Ω',0],
+['저항 3Ω과 유도 리액턴스 4Ω이 직렬일 때 임피던스는?',5,'Ω','Z = √(3² + 4²) = 5Ω',0],
+['저항 6Ω과 유도 리액턴스 8Ω이 직렬인 회로에 100V를 가하면 전류는?',10,'A','Z = 10Ω 이므로 I = 100 ÷ 10 = 10A',0],
+['전압 100V, 전류 10A, 역률 0.8인 단상 부하의 유효전력은?',800,'W','P = VIcosθ = 100 × 10 × 0.8 = 800W',0],
+['전압 200V, 전류 5A, 역률 0.6인 단상 부하의 유효전력은?',600,'W','200 × 5 × 0.6 = 600W',0],
+['전압 220V, 전류 10A, 역률 0.9인 단상 부하의 유효전력은?',1980,'W','220 × 10 × 0.9 = 1,980W',0],
+['권수비 30인 변압기의 1차 전압이 6,600V일 때 2차 전압은?',220,'V','V2 = 6,600 ÷ 30 = 220V',0],
+['권수비 15인 변압기의 1차 전압이 3,300V일 때 2차 전압은?',220,'V','V2 = 3,300 ÷ 15 = 220V',0],
+['권수비 20인 변압기의 1차 전압이 2,200V일 때 2차 전압은?',110,'V','V2 = 2,200 ÷ 20 = 110V',0],
+['콘덴서 10μF과 20μF을 병렬로 연결한 합성 정전용량은?',30,'μF','병렬은 합: 10 + 20 = 30μF',0],
+['콘덴서 20μF 두 개를 직렬로 연결한 합성 정전용량은?',10,'μF','같은 용량의 직렬은 절반: 10μF',0],
+['극수 6, 주파수 60Hz인 동기전동기의 동기속도는?',1200,'rpm','Ns = 120f ÷ P = 120 × 60 ÷ 6 = 1,200rpm',0],
+['극수 8, 주파수 60Hz인 동기전동기의 동기속도는?',900,'rpm','120 × 60 ÷ 8 = 900rpm',0],
+['극수 4, 주파수 50Hz인 동기전동기의 동기속도는?',1500,'rpm','120 × 50 ÷ 4 = 1,500rpm',0],
+['극수 2, 주파수 60Hz인 동기전동기의 동기속도는?',3600,'rpm','120 × 60 ÷ 2 = 3,600rpm',0],
+['동기속도 1,200rpm, 슬립 0.05인 유도전동기의 회전속도는?',1140,'rpm','N = Ns(1 − s) = 1,200 × 0.95 = 1,140rpm',0],
+['동기속도 1,800rpm, 슬립 0.03인 유도전동기의 회전속도는?',1746,'rpm','1,800 × 0.97 = 1,746rpm',0]]),...T([
+['부하의 역률을 개선하기 위해 부하에 병렬로 설치하는 기기는?',['리액터','저항기','전력용 콘덴서','변류기'],2,'콘덴서의 진상 전류로 지상 무효전력을 상쇄해 역률을 높여요.'],
+['R-L-C 직렬회로가 공진할 때 성립하는 조건은?',['XL = XC','R = XL','R = XC','XL = 0'],0,'공진 시 유도 리액턴스와 용량 리액턴스가 같아 허수부가 0이 돼요.']])];
+CBT[2].q=[...M([
+['선간전압 220V, 선전류 10A, 역률 0.8인 3상 평형 부하의 유효전력은?',3048.3,'W','P = √3VIcosθ = 1.732 × 220 × 10 × 0.8 ≈ 3,048W',0],
+['선간전압 380V, 선전류 20A, 역률 0.9인 3상 평형 부하의 유효전력은?',11847.2,'W','P = 1.732 × 380 × 20 × 0.9 ≈ 11,847W',0],
+['Y결선 3상 전원의 선간전압이 380V일 때 상전압은 약 얼마인가?',219.4,'V','Vp = VL ÷ √3 = 380 ÷ 1.732 ≈ 219.4V',1],
+['Y결선 3상 전원의 선간전압이 220V일 때 상전압은 약 얼마인가?',127,'V','220 ÷ 1.732 ≈ 127V',0],
+['극수 4, 주파수 60Hz인 동기발전기의 동기속도는?',1800,'rpm','Ns = 120 × 60 ÷ 4 = 1,800rpm',0],
+['극수 10, 주파수 60Hz인 동기발전기의 동기속도는?',720,'rpm','120 × 60 ÷ 10 = 720rpm',0],
+['극수 6, 주파수 50Hz인 동기발전기의 동기속도는?',1000,'rpm','120 × 50 ÷ 6 = 1,000rpm',0],
+['동기속도 1,800rpm, 슬립 0.04인 3상 유도전동기의 회전속도는?',1728,'rpm','1,800 × 0.96 = 1,728rpm',0],
+['동기속도 1,200rpm, 슬립 0.02인 3상 유도전동기의 회전속도는?',1176,'rpm','1,200 × 0.98 = 1,176rpm',0],
+['편도 저항이 0.3Ω인 단상 2선식 선로에 40A가 흐를 때 전압강하는?',24,'V','e = 2IR = 2 × 40 × 0.3 = 24V',0],
+['편도 저항이 0.2Ω인 단상 2선식 선로에 50A가 흐를 때 전압강하는?',20,'V','e = 2IR = 2 × 50 × 0.2 = 20V',0],
+['L = 10mH, C = 1μF인 직렬회로의 공진주파수는 약 얼마인가?',1591.5,'Hz','f = 1 ÷ (2π√LC) ≈ 1,591.5Hz',1],
+['정전용량 100μF 콘덴서에 200V를 가했을 때 축적되는 전하는?',0.02,'C','Q = CV = 100×10⁻⁶ × 200 = 0.02C',2],
+['인덕턴스 2H 코일에 3A가 흐를 때 저장되는 에너지는?',9,'J','W = ½LI² = 0.5 × 2 × 9 = 9J',0],
+['인덕턴스 4H 코일에 5A가 흐를 때 저장되는 에너지는?',50,'J','W = 0.5 × 4 × 25 = 50J',0]]),...T([
+['3상 유도전동기의 회전방향을 바꾸려면?',['전압을 높인다','주파수를 높인다','극수를 늘린다','3선 중 2선의 접속을 바꾼다'],3,'상회전 순서가 바뀌면 회전자계 방향이 바뀌어요.'],
+['변압기 손실 중 부하와 관계없이 거의 일정한 것은?',['동손','철손','표유부하손','기계손'],1,'철손은 전압과 주파수가 일정하면 일정한 무부하손이에요.'],
+['직류전동기의 속도제어 방법이 아닌 것은?',['전압제어','계자제어','저항제어','슬립제어'],3,'슬립제어는 유도전동기의 속도제어 방법이에요.'],
+['키르히호프의 전류법칙(KCL)은?',['폐회로의 전압 합은 0','접속점에 들어오는 전류의 합과 나가는 전류의 합은 같다','전류는 저항에 반비례','전압은 전류에 비례'],1,'한 접속점에 들어오는 전류와 나가는 전류의 합은 같아요.'],
+['송전 전력손실을 줄이는 방법으로 알맞은 것은?',['전압을 낮춘다','전류를 높인다','전압을 높인다','저항을 높인다'],2,'같은 전력이면 전압을 높일수록 전류가 줄어 손실(I²R)이 줄어요.']])];
+CBT[3].q=[...M([
+['단상 2선식 선로에서 길이 50m, 전류 20A, 전선 단면적 10㎟일 때 전압강하는? (e = 35.6LI ÷ 1,000A)',3.56,'V','e = 35.6 × 50 × 20 ÷ (1,000 × 10) = 3.56V',2],
+['단상 2선식 선로에서 길이 100m, 전류 10A, 전선 단면적 4㎟일 때 전압강하는? (e = 35.6LI ÷ 1,000A)',8.9,'V','e = 35.6 × 100 × 10 ÷ (1,000 × 4) = 8.9V',1],
+['면적 40㎡ 방의 평균조도 300lx, 등 1개 광속 3,000lm, 조명률 0.5, 보수율 0.8일 때 필요한 등 수는?',10,'개','N = EA ÷ (FUM) = 300 × 40 ÷ (3,000 × 0.5 × 0.8) = 10개',0],
+['면적 36㎡ 방의 평균조도 300lx, 등 1개 광속 3,000lm, 조명률 0.6, 보수율 0.75일 때 필요한 등 수는?',8,'개','N = 300 × 36 ÷ (3,000 × 0.6 × 0.75) = 8개',0],
+['단상 200V 회로에 3kW 부하를 접속할 때 전류는? (역률 1)',15,'A','I = P ÷ V = 3,000 ÷ 200 = 15A',0],
+['단상 220V 회로에 2.2kW 부하를 접속할 때 전류는? (역률 1)',10,'A','I = 2,200 ÷ 220 = 10A',0]]),...T([
+['전선을 접속할 때 전선의 세기는 몇 % 이상 유지해야 하는가?',['60%','70%','80%','90%'],2,'전선의 세기를 20% 이상 감소시키지 않아야 하므로 80% 이상 유지해야 해요.'],
+['사용전압 220V 저압 회로(500V 이하)의 절연저항은 최소 얼마 이상이어야 하는가?',['0.1MΩ','0.5MΩ','1.0MΩ','2.0MΩ'],2,'KEC 기준으로 500V 이하 회로는 500V 절연저항계로 측정해 1.0MΩ 이상이어야 해요. SELV·PELV는 0.5MΩ이에요.'],
+['전선 굵기를 선정할 때 고려하는 사항이 아닌 것은?',['허용전류','전압강하','기계적 강도','전선의 색상'],3,'굵기는 허용전류, 전압강하, 기계적 강도로 정해요. 색상은 상 구분용이에요.'],
+['콘크리트에 매입하는 금속관 공사에서 관의 두께는 최소 얼마 이상이어야 하는가?',['0.8mm','1.0mm','1.2mm','1.5mm'],2,'콘크리트에 매입하는 금속관은 1.2mm 이상, 그 외는 1mm 이상이에요.'],
+['전선 단면적이 10㎟를 초과할 때 일반적으로 사용하는 전선은?',['단선','나전선','경동선','연선'],3,'10㎟ 이하는 단선도 쓰지만 이를 넘으면 연선을 사용해요.'],
+['합성수지관 1본의 표준 길이는?',['2m','3m','4m','5m'],2,'합성수지관 1본의 길이는 4m가 표준이에요.'],
+['전동기의 과부하를 보호하는 기기는?',['타이머','열동 계전기','푸시버튼','리밋 스위치'],1,'열동 계전기(서멀 릴레이)가 과부하 전류를 감지해 전동기를 보호해요.'],
+['누전차단기가 동작의 기준으로 검출하는 것은?',['과전압','저전압','주파수','지락(누설)전류'],3,'누전차단기는 지락(누설)전류를 검출해 회로를 차단해요.'],
+['피뢰기의 설치 목적은?',['역률 개선','전압강하 방지','이상 전압(뇌서지)으로부터 기기 보호','전력량 측정'],2,'피뢰기는 낙뢰 등 이상 전압을 대지로 방전해 기기를 보호해요.'],
+['3로 스위치 2개로 하나의 등을 몇 곳에서 점멸할 수 있는가?',['1곳','2곳','3곳','4곳'],1,'3로 스위치 2개는 두 곳에서 점멸할 수 있어요.'],
+['대전류를 소전류로 변환해 계기에 보내는 기기는?',['PT','LA','SR','CT'],3,'변류기(CT)는 큰 전류를 작은 전류로 변성해요.'],
+['전압계의 측정 범위를 넓히는 배율기는 전압계에 어떻게 접속하는가?',['직렬','병렬','혼합','접지'],0,'배율기는 직렬, 분류기는 병렬로 접속해요.'],
+['전류계의 측정 범위를 넓히는 분류기는 전류계에 어떻게 접속하는가?',['직렬','병렬','혼합','접지'],1,'분류기는 전류계와 병렬로 접속해요.'],
+['3상 유도전동기를 Y-Δ로 기동하면 기동전류는 직입 기동의 몇 배인가?',['1/√3','1/3','3','1/9'],1,'Y-Δ 기동 시 기동전류는 직입 기동의 1/3로 줄어요.']])];
+function updMy(){$('mn').textContent=Object.keys(owned).length}
+function openMy(){$('cbtTitle').textContent='마이페이지';$('cbt').hidden=false;drawMy()}
+function drawMy(){
+  const ks=Object.keys(owned);
+  $('cbtBody').innerHTML=`<h3 style='margin:0 0 4px'>내 CBT 모의고사</h3><p class='meta' style='margin:0 0 10px'>0원으로 받은 모의고사를 여기서 바로 응시해요. 20문항, 문항당 5점이에요.</p>`+(ks.length?ks.map(i=>`<div style='display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)'><div><strong>${CBT[i].name} CBT 모의고사</strong><div class='meta'>20문항 · ${best[i]!=null?'최고 '+best[i]*5+'점':'아직 응시 전'}</div></div><button class='add' data-start='${i}'>${best[i]!=null?'다시 응시':'응시하기'}</button></div>`).join(''):`<div class='empty'>아직 받은 모의고사가 없어요. 부가학습서비스에서 0원으로 받아 보세요.</div>`);
+}
+function setT(t){st.t=t;document.querySelectorAll('#typeSeg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==t));renderPicker();renderList()}
+function renderExtra(){
+  $('count').textContent='부가학습서비스 · CBT 모의고사 4종';
+  $('list').innerHTML=CBT.map((x,i)=>`<article class='card'><div class='cover' style='background:${x.color}'><span class='k'>부가학습서비스</span><span class='t'>${x.name} CBT 모의고사</span></div><div class='body'><h3>${x.name} CBT 모의고사</h3><p>실전처럼 풀고 바로 채점과 해설까지 확인해요.</p><div class='meta'>${x.q.length}문항 · 결제 후 마이페이지에서 응시</div><div class='foot'><div class='price'>0원</div><button class='add' data-cbt='${i}'>${owned[i]?'마이페이지에서 응시':'0원 결제하고 시작'}</button></div></div></article>`).join('');
+}
+function openCbt(i){cur={i,n:0,ans:[],done:false};$('cbtTitle').textContent=CBT[i].name+' CBT 모의고사 (샘플)';$('cbt').hidden=false;drawCbt()}
+function drawCbt(){
+  const x=CBT[cur.i],b=$('cbtBody');
+  if(cur.done){
+    const s=x.q.reduce((a,q,j)=>a+(cur.ans[j]===q.a?1:0),0);
+    b.innerHTML=`<h3 style='margin:0 0 4px'>${x.q.length}문항 중 ${s}문항 정답</h3><div class='meta'>${s*5}점 · ${s*5>=60?'합격 기준(60점) 통과':'합격 기준(60점) 미달'}</div>`+x.q.map((q,j)=>`<div style='padding:12px 0;border-top:1px solid var(--line)'><strong>${j+1}. ${q.q}</strong><div class='${cur.ans[j]===q.a?'ok':'no'}'>내 답: ${cur.ans[j]==null?'선택 안 함':q.o[cur.ans[j]]}</div><div class='meta'>정답: ${q.o[q.a]}<br>${q.e}</div></div>`).join('')+`<div class='nav'><button id='again'>다시 풀기</button><button class='primary' id='fin'>닫기</button></div>`;
+    return;
+  }
+  const q=x.q[cur.n],last=cur.n==x.q.length-1;
+  b.innerHTML=`<div class='dots'>${x.q.map((_,j)=>`<i class='${j<=cur.n?'on':''}'></i>`).join('')}</div><div class='meta'>문제 ${cur.n+1} / ${x.q.length}</div><h3 style='margin:6px 0 12px;line-height:1.5'>${q.q}</h3>${q.o.map((t,j)=>`<button class='opt' data-o='${j}' aria-pressed='${cur.ans[cur.n]===j}'>${j+1}. ${t}</button>`).join('')}<div class='nav'><button id='prev' ${cur.n?'':'disabled'}>이전</button>${last?`<button class='primary' id='submit'>제출하고 채점</button>`:`<button class='primary' id='next'>다음</button>`}</div>`;
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-cbt]');if(!b)return;const i=+b.dataset.cbt;if(!owned[i]){owned[i]=true;renderExtra();updMy();toast('0원 결제가 완료됐어요. 마이페이지에서 응시할 수 있어요');return}openMy()});
+$('cbt').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.id=='fin'){openMy();return}
+  if(t.id=='cbtClose'||t.id=='cbt'){$('cbt').hidden=true;return}
+  if(t.dataset.start!==undefined){openCbt(+t.dataset.start);return}
+  const o=t.closest('[data-o]');
+  if(o){cur.ans[cur.n]=+o.dataset.o;drawCbt();return}
+  if(t.id=='prev'){cur.n--;drawCbt()}
+  if(t.id=='next'){cur.n++;drawCbt()}
+  if(t.id=='submit'){cur.done=true;const s=CBT[cur.i].q.reduce((a,q,j)=>a+(cur.ans[j]===q.a?1:0),0);best[cur.i]=Math.max(best[cur.i]??0,s);drawCbt()}
+  if(t.id=='again'){openCbt(cur.i)}
+});
+$('myBtn').onclick=openMy;
 renderPicker();renderList();renderCart();
 </script>
 </body>
