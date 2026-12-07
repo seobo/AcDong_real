@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>악동기사단 – 전기기사 교재·강의</title>
+<style>
+:root{--bg:#f5f6f8;--surface:#fff;--ink:#12263a;--mute:#5c6b7a;--line:#d9dee4;--volt:#f2c200;--volt-ink:#241c00;--accent:#1456a0;--navy:#0e2236;--navy-ink:#eef3f8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1520;--surface:#132232;--ink:#e8eef4;--mute:#9fb0c0;--line:#25384b;--accent:#6eb0f5;--navy:#07101a}}
+:root[data-theme="dark"]{--bg:#0b1520;--surface:#132232;--ink:#e8eef4;--mute:#9fb0c0;--line:#25384b;--accent:#6eb0f5;--navy:#07101a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.6}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--volt);outline-offset:2px}
+header{background:var(--navy);color:var(--navy-ink)}
+.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo b{color:var(--volt)}
+.cartbtn{background:transparent;border:1px solid #ffffff44;color:inherit;border-radius:999px;padding:6px 16px}
+.cartbtn span{background:var(--volt);color:var(--volt-ink);border-radius:999px;padding:0 8px;margin-left:6px;font-weight:700}
+.hero{max-width:1080px;margin:0 auto;padding:40px 20px 48px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.2;letter-spacing:-.03em;margin:0 0 10px;max-width:16em}
+.hero p{margin:0 0 28px;color:#b9c8d6;max-width:34em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #ffffff33;border-radius:12px;overflow:hidden}
+.cell{background:transparent;border:0;border-right:1px solid #ffffff33;border-bottom:1px solid #ffffff33;padding:16px 14px;text-align:left;color:var(--navy-ink)}
+.cell:nth-child(3n){border-right:0}
+.cell:nth-last-child(-n+3){border-bottom:0}
+.cell small{display:block;color:#9fb3c6;font-size:13px}
+.cell strong{font-size:17px}
+.cell:hover{background:#ffffff14}
+.cell[aria-pressed="true"]{background:var(--volt);color:var(--volt-ink)}
+.cell[aria-pressed="true"] small{color:#4b3d00}
+.gridlabel{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:6px;font-size:13px;color:#9fb3c6}
+.rowhead{grid-column:1/-1}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:8px 18px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.count{color:var(--mute);font-size:14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.cover{height:130px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.cover .t{font-weight:800;font-size:19px;line-height:1.25;letter-spacing:-.02em}
+.cover .k{font-size:13px;opacity:.85}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:16px;line-height:1.4}
+.body p{margin:0;color:var(--mute);font-size:14px}
+.meta{font-size:13px;color:var(--mute)}
+.foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between}
+.price{font-weight:800;font-size:18px}
+.price s{font-weight:400;font-size:13px;color:var(--mute);margin-right:6px}
+.add{background:var(--volt);color:var(--volt-ink);border:0;border-radius:8px;padding:8px 14px;font-weight:700}
+.add:hover{filter:brightness(.95)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+aside.open{transform:none}
+aside h2{margin:0;padding:16px 20px;font-size:18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it button{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0;font-size:13px}
+.sum{padding:16px 20px;border-top:1px solid var(--line)}
+.sum .row{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:12px}
+.pay{width:100%;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:12px;font-weight:700}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.show{opacity:1}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mute);font-size:13px}
+@media (max-width:560px){.cell{padding:12px 10px}.cell strong{font-size:15px}}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><div class="logo">악동<b>기사단</b></div><button class="cartbtn" id="openCart">장바구니<span id="n">0</span></button></div>
+  <div class="hero">
+    <h1>전기 자격증, 교재와 강의로 한 번에 합격</h1>
+    <p>자격증과 시험 단계를 고르면 맞는 교재와 강의만 보여드려요.</p>
+    <div class="gridlabel"><span>전기기사</span><span>전기산업기사</span><span>전기기능사</span></div>
+    <div class="grid" id="picker"></div>
+  </div>
+</header>
+<main>
+  <div class="tools">
+    <div class="seg" id="typeSeg" role="group" aria-label="상품 종류">
+      <button data-t="all" aria-pressed="true">전체</button>
+      <button data-t="book" aria-pressed="false">교재</button>
+      <button data-t="lecture" aria-pressed="false">강의</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="list" id="list"></div>
+</main>
+<footer>샘플 상품과 가격입니다. 실제 판매 전에 상품 정보와 결제 연동을 교체하세요.</footer>
+
+<aside id="cart" aria-label="장바구니">
+  <h2>장바구니<button class="cartbtn" style="color:var(--ink);border-color:var(--line)" id="closeCart">닫기</button></h2>
+  <div class="items" id="items"></div>
+  <div class="sum"><div class="row"><span>합계</span><span id="total">0원</span></div><button class="pay" id="pay">주문하기</button><div class="note">결제 기능은 아직 연결되지 않았어요.</div></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const CERTS={gisa:"전기기사",san:"전기산업기사",neung:"전기기능사"};
+const STAGES={pil:"필기",sil:"실기"};
+const COLORS={gisa:"#14407a",san:"#0f6b66",neung:"#8a4b12"};
+const P=[];
+function add(c,s,type,title,desc,meta,price,list){P.push({id:P.length+1,c,s,type,title,desc,meta,price:Math.round(list*0.9),list})}
+add("gisa","pil","book","전기기사 필기 기본서","5개 과목 이론 정리와 핵심 요약","1,2권 세트 · 최신 개정판",42000,48000);
+add("gisa","pil","book","전기기사 필기 기출문제집","최근 10개년 회차별 해설 수록","과년도 · 해설 포함",32000,36000);
+add("gisa","pil","lecture","전기기사 필기 완성 강의","이론부터 기출까지 5과목 전 범위","120강 · 수강 180일",189000,240000);
+add("gisa","sil","book","전기기사 실기 기본서","시퀀스·계산·설비 핵심 정리","단답형·계산형 · 최신 개정판",38000,42000);
+add("gisa","sil","book","전기기사 실기 기출문제집","회차별 풀이와 유형 분석","과년도 · 풀이 포함",30000,34000);
+add("gisa","sil","lecture","전기기사 실기 합격 강의","계산 문제 유형별 풀이 중심","80강 · 수강 180일",159000,200000);
+add("san","pil","book","전기산업기사 필기 기본서","핵심 이론과 예제 문제","5개 과목 · 최신 개정판",38000,42000);
+add("san","pil","lecture","전기산업기사 필기 강의","기사 과정과 겹치는 이론까지 한 번에","100강 · 수강 150일",139000,180000);
+add("san","sil","book","전기산업기사 실기 기출문제집","공통 유형 중심 정리","과년도 · 풀이 포함",28000,32000);
+add("san","sil","lecture","전기산업기사 실기 강의","도면과 계산을 단계별로 풀이","70강 · 수강 150일",129000,160000);
+add("neung","pil","book","전기기능사 필기 한 권 끝내기","이론과 기출을 한 권에 담았어요","입문자용 · 최신 개정판",24000,27000);
+add("neung","pil","lecture","전기기능사 필기 입문 강의","비전공자도 따라오는 기초 설명","60강 · 수강 120일",79000,110000);
+add("neung","sil","book","전기기능사 실기 작업 가이드","공개문제 작업 순서를 사진으로 설명","공개문제 포함",26000,30000);
+add("neung","sil","lecture","전기기능사 실기 작업 강의","배선·결선 작업 영상 강의","40강 · 수강 120일",99000,130000);
+add("gisa","pil","book","전기기사 필기 공식북","악동기사단 공식 요약 노트","공식북 · 입문 부담 없는 가격",3000,3000);
+add("gisa","sil","book","전기기사 실기 공식북","악동기사단 공식 요약 노트","공식북 · 입문 부담 없는 가격",3000,3000);
+add("san","pil","book","전기산업기사 필기 공식북","악동기사단 공식 요약 노트","공식북 · 입문 부담 없는 가격",3000,3000);
+add("san","sil","book","전기산업기사 실기 공식북","악동기사단 공식 요약 노트","공식북 · 입문 부담 없는 가격",3000,3000);
+add("neung","pil","book","전기기능사 필기 공식북","악동기사단 공식 요약 노트","공식북 · 입문 부담 없는 가격",3000,3000);
+add("neung","sil","book","전기기능사 실기 공식북","악동기사단 공식 요약 노트","공식북 · 입문 부담 없는 가격",3000,3000);
+let st={c:"gisa",s:"pil",t:"all"},cart=[];
+const won=n=>n.toLocaleString("ko-KR")+"원";
+const $=id=>document.getElementById(id);
+function renderPicker(){
+  const keys=[];Object.keys(STAGES).forEach(s=>Object.keys(CERTS).forEach(c=>keys.push([c,s])));
+  $("picker").innerHTML=keys.map(([c,s])=>`<button class="cell" data-c="${c}" data-s="${s}" aria-pressed="${st.c==c&&st.s==s}"><small>${CERTS[c]}</small><strong>${STAGES[s]}</strong></button>`).join("");
+}
+function renderList(){
+  const items=P.filter(p=>p.c==st.c&&p.s==st.s&&(st.t=="all"||p.type==st.t));
+  $("count").textContent=`${CERTS[st.c]} ${STAGES[st.s]} · 상품 ${items.length}개`;
+  $("list").innerHTML=items.length?items.map(p=>`<article class="card"><div class="cover" style="background:${COLORS[p.c]}"><span class="k">${p.type=="book"?"교재":"강의"}</span><span class="t">${p.title}</span></div><div class="body"><h3>${p.title}</h3><p>${p.desc}</p><div class="meta">${p.meta}</div><div class="foot"><div class="price"><b style="color:#e0443a;margin-right:6px">10%</b><s>${won(p.list)}</s>${won(p.price)}</div><button class="add" data-id="${p.id}">담기</button></div></div></article>`).join(""):`<div class="empty">조건에 맞는 상품이 아직 없어요.</div>`;
+}
+function renderCart(){
+  $("n").textContent=cart.length;
+  $("items").innerHTML=cart.length?cart.map((p,i)=>`<div class="it"><div><strong>${p.title}</strong><br><span class="meta">${p.type=="book"?"교재":"강의"} · ${won(p.price)}</span></div><button data-rm="${i}">삭제</button></div>`).join(""):`<div class="empty">담은 상품이 없어요. 마음에 드는 교재나 강의를 담아 보세요.</div>`;
+  $("total").textContent=won(cart.reduce((a,p)=>a+p.price,0));
+}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1600)}
+$("picker").addEventListener("click",e=>{const b=e.target.closest(".cell");if(!b)return;st.c=b.dataset.c;st.s=b.dataset.s;renderPicker();renderList()});
+$("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.t=b.dataset.t;document.querySelectorAll("#typeSeg button").forEach(x=>x.setAttribute("aria-pressed",x==b));renderList()});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;const p=P.find(x=>x.id==b.dataset.id);if(cart.some(x=>x.id==p.id)){toast("이미 담긴 상품이에요");return}cart.push(p);renderCart();toast("장바구니에 담았어요")});
+$("items").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;cart.splice(+b.dataset.rm,1);renderCart()});
+$("openCart").onclick=()=>$("cart").classList.add("open");
+$("closeCart").onclick=()=>$("cart").classList.remove("open");
+$("pay").onclick=()=>toast(cart.length?"결제 연동 전이라 주문은 아직 불가능해요":"먼저 상품을 담아 주세요");
+renderPicker();renderList();renderCart();
+</script>
+</body>
+</html>
